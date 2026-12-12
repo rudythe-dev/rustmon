@@ -1,0 +1,22 @@
+[package]
+name = "rustmon"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "Restart development processes when their source files change — a Rust rewrite of nodemon"
+repository = "https://github.com/rudythe-dev/rustmon"
+homepage = "https://github.com/rudythe-dev/rustmon#readme"
+readme = "README.md"
+keywords = ["nodemon", "watch", "restart", "development", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "rustmon"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

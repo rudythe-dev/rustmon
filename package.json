@@ -1,0 +1,49 @@
+{
+  "name": "rustmon",
+  "version": "0.1.0",
+  "description": "Rust-powered application watcher and nodemon-compatible Node API",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rudythe-dev/rustmon.git"
+  },
+  "homepage": "https://github.com/rudythe-dev/rustmon#readme",
+  "bugs": {
+    "url": "https://github.com/rudythe-dev/rustmon/issues"
+  },
+  "keywords": [
+    "nodemon",
+    "watch",
+    "restart",
+    "rust",
+    "development"
+  ],
+  "main": "./index.cjs",
+  "types": "./index.d.ts",
+  "bin": {
+    "rustmon": "./bin/rustmon.cjs"
+  },
+  "files": [
+    "bin/",
+    "index.cjs",
+    "index.d.ts",
+    "Cargo.toml",
+    "Cargo.lock",
+    "src/"
+  ],
+  "scripts": {
+    "postinstall": "node bin/build.cjs",
+    "test": "cargo build --locked && node test/rustmon.test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "require": "./index.cjs",
+      "default": "./index.cjs"
+    },
+    "./package.json": "./package.json"
+  }
+}

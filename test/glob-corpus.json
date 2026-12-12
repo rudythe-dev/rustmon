@@ -1,0 +1,1276 @@
+[
+ {
+  "pattern": "*.js",
+  "path": "app.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.js",
+  "path": "app.ts",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "*.js",
+  "path": "src/app.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "*.js",
+  "path": ".hidden.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*",
+  "path": ".hidden",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": ".*",
+  "path": ".hidden",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.*",
+  "path": "app.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.*",
+  "path": "Makefile",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "*.*",
+  "path": ".gitignore",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "?.js",
+  "path": "a.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "?.js",
+  "path": "ab.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "?.js",
+  "path": ".js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "app?.js",
+  "path": "app1.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "app*.js",
+  "path": "app.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*test*",
+  "path": "contest.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "a*c",
+  "path": "abc",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "a*c",
+  "path": "ac",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "a*c",
+  "path": "ab",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "**",
+  "path": "a/b/c.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**",
+  "path": ".a/.b",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "src/**/*.js",
+  "path": "src/app.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "src/**/*.js",
+  "path": "src/a/b/app.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "src/**/*.js",
+  "path": "src/app.ts",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "src/*.js",
+  "path": "src/a/app.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "**/*.test.js",
+  "path": "app.test.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/*.test.js",
+  "path": "src/app.test.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/*.test.js",
+  "path": "src/app.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "a/**/b",
+  "path": "a/b",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "a/**/b",
+  "path": "a/x/y/b",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "a/**/b",
+  "path": "a/x/y/c",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "a/**",
+  "path": "a/b/c",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/node_modules/**",
+  "path": "/app/node_modules/pkg/index.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/node_modules/**",
+  "path": "/app/lib/node_modules/pkg/index.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/node_modules/**",
+  "path": "/app/node_modules2/pkg/index.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "**/.git/**",
+  "path": "/app/.git/config",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/.git/**",
+  "path": "/app/src/.gitignore",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "src/**",
+  "path": "src",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/src",
+  "path": "src",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/src",
+  "path": "a/src",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "a/**/**/b",
+  "path": "a/b",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "a/**/**/b",
+  "path": "a/x/b",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/*.js",
+  "path": ".hidden.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/*.js",
+  "path": "src/.hidden.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/*.js",
+  "path": ".config/app.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.{js,ts}",
+  "path": "app.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.{js,ts}",
+  "path": "app.jsx",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "src/{a,b}/index.js",
+  "path": "src/b/index.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "src/{a,b}/index.js",
+  "path": "src/c/index.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "{src,lib}/**/*.js",
+  "path": "lib/x/y.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.{spec,test}.js",
+  "path": "app.spec.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "file{1..3}.js",
+  "path": "file2.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "file{1..3}.js",
+  "path": "file4.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "file{01..05..2}.js",
+  "path": "file03.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": false
+ },
+ {
+  "pattern": "file{01..05..2}.js",
+  "path": "file02.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "file{a..c}.js",
+  "path": "fileb.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "file{a..c}.js",
+  "path": "filed.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "{a,{b,c}}.js",
+  "path": "c.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "{a,{b,c}}.js",
+  "path": "d.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "{a}.js",
+  "path": "a.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "{a}.js",
+  "path": "{a}.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "x{a,b}y{c,d}",
+  "path": "xbyd",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "x{a,b}y{c,d}",
+  "path": "xbye",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "file[0-9].js",
+  "path": "file3.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "file[0-9].js",
+  "path": "filex.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "file[!0-9].js",
+  "path": "filex.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": false
+ },
+ {
+  "pattern": "file[!0-9].js",
+  "path": "file3.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": true
+ },
+ {
+  "pattern": "file[^0-9].js",
+  "path": "filex.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "file[^0-9].js",
+  "path": "file3.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "[abc].js",
+  "path": "b.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "[abc].js",
+  "path": "d.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "[-a].js",
+  "path": "-.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "[-a].js",
+  "path": "a.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "[-a].js",
+  "path": "b.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "[a-].js",
+  "path": "-.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "[a-].js",
+  "path": "b.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "[]a].js",
+  "path": "].js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "[]a].js",
+  "path": "a.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "[]a].js",
+  "path": "b.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "[a-cx-z].js",
+  "path": "y.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "[a-cx-z].js",
+  "path": "d.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "file[[:digit:]].js",
+  "path": "file3.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "file[[:digit:]].js",
+  "path": "filex.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "[[:alpha:]].js",
+  "path": "a.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "[[:alpha:]].js",
+  "path": "3.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "[![:digit:]].js",
+  "path": "a.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": false
+ },
+ {
+  "pattern": "[![:digit:]].js",
+  "path": "3.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": true
+ },
+ {
+  "pattern": "[[:upper:]][[:lower:]].js",
+  "path": "Ab.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "[[:upper:]][[:lower:]].js",
+  "path": "ab.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "*.j[st]",
+  "path": "app.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.j[st]",
+  "path": "app.jx",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "*.@(js|ts)",
+  "path": "app.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.@(js|ts)",
+  "path": "app.jsx",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "*.+(js|ts)",
+  "path": "app.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.+(js|ts)",
+  "path": "app.jsts",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.+(js|ts)",
+  "path": "app.",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "file*(.spec).js",
+  "path": "file.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "file*(.spec).js",
+  "path": "file.spec.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "file*(.spec).js",
+  "path": "file.spec.spec.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "file?(.spec).js",
+  "path": "file.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "file?(.spec).js",
+  "path": "file.spec.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "file?(.spec).js",
+  "path": "file.spec.spec.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "!(*.spec).js",
+  "path": "main.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "!(*.spec).js",
+  "path": "main.spec.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": false
+ },
+ {
+  "pattern": "src/!(vendor)/**/*.js",
+  "path": "src/app/index.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "src/!(vendor)/**/*.js",
+  "path": "src/vendor/index.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "@(src|lib)/**/*.js",
+  "path": "lib/a/b.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "@(src|lib)/**/*.js",
+  "path": "test/a/b.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "*.@(spec|test).@(js|ts)",
+  "path": "app.test.ts",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "file\\*.js",
+  "path": "file*.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "file\\*.js",
+  "path": "filex.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "file\\?.js",
+  "path": "file?.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "\\[abc].js",
+  "path": "[abc].js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/*.spec.ts",
+  "path": "src/app.spec.ts",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "coverage/**",
+  "path": "coverage/lcov.info",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/coverage/**",
+  "path": "/app/coverage/lcov.info",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "dist/**",
+  "path": "dist/bundle.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/*.swp",
+  "path": "src/.app.js.swp",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/.*.swp",
+  "path": "src/.app.js.swp",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/*.log",
+  "path": "logs/app.log",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/tmp/**",
+  "path": "/app/tmp/x.txt",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "src/**/*.json",
+  "path": "src/config/app.json",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/*.{js,mjs,cjs,json}",
+  "path": "src/app.mjs",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/*.{js,mjs,cjs,json}",
+  "path": "src/app.css",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "/app/src/**/*.js",
+  "path": "/app/src/a/b.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "/app/src/**/*.js",
+  "path": "/other/src/a/b.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "/app/*.js",
+  "path": "/app/src/b.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "node_modules",
+  "path": "/app/node_modules",
+  "anywhere": true,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "node_modules",
+  "path": "/app/src/node_modules",
+  "anywhere": true,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.log",
+  "path": "/app/logs/app.log",
+  "anywhere": true,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.log",
+  "path": "/app/logs/app.txt",
+  "anywhere": true,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "src/*.js",
+  "path": "/app/src/index.js",
+  "anywhere": true,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "src/*.js",
+  "path": "/app/lib/src/index.js",
+  "anywhere": true,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "src/*.js",
+  "path": "/app/src/deep/index.js",
+  "anywhere": true,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": ".git",
+  "path": "/app/.git",
+  "anywhere": true,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "coverage",
+  "path": "/app/coverage",
+  "anywhere": true,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/*.test.js",
+  "path": "/app/src/app.test.js",
+  "anywhere": true,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "tmp/**",
+  "path": "/app/tmp/x/y.txt",
+  "anywhere": true,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.{spec,test}.js",
+  "path": "/app/src/app.test.js",
+  "anywhere": true,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "[-a].js",
+  "path": "0.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "[-a].js",
+  "path": "Z.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "[a-].js",
+  "path": ".js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "[!a].js",
+  "path": "b.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": false
+ },
+ {
+  "pattern": "[!a].js",
+  "path": "a.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": true
+ },
+ {
+  "pattern": "[[]a].js",
+  "path": "[.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "[\\]].js",
+  "path": "].js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "{src/a,lib/b}/*.js",
+  "path": "lib/b/x.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "{src/a,lib/b}/*.js",
+  "path": "src/b/x.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "@(@(a|b)|c).js",
+  "path": "b.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "@(@(a|b)|c).js",
+  "path": "d.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "+(a|b).js",
+  "path": ".js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "+(a|b).js",
+  "path": "abba.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "x/**/y/**/z",
+  "path": "x/y/z",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "x/**/y/**/z",
+  "path": "x/a/y/b/z",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/a/**",
+  "path": "a",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/a/**",
+  "path": "x/a/y",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/a/**",
+  "path": "x/a",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.js",
+  "path": "a/b.js",
+  "anywhere": true,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "foo bar.js",
+  "path": "foo bar.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "caf*.js",
+  "path": "café.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "?.js",
+  "path": "é.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/*.@(js|ts|mts|cts)",
+  "path": "src/deep/app.mts",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "src/**/!(*.test).js",
+  "path": "src/a/app.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "src/**/!(*.test).js",
+  "path": "src/a/app.test.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "**/!(*.min).js",
+  "path": "lib/app.min.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "**/!(*.min).js",
+  "path": "lib/app.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "a{b,c{d,e}}f",
+  "path": "acdf",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "a{b,c{d,e}}f",
+  "path": "acef",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "a{b,c{d,e}}f",
+  "path": "acf",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "{1..10}.js",
+  "path": "10.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": false
+ },
+ {
+  "pattern": "{1..10}.js",
+  "path": "0.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": true
+ },
+ {
+  "pattern": "{-2..1}.js",
+  "path": "-1.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": false
+ },
+ {
+  "pattern": "{-2..1}.js",
+  "path": "2.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "[[:word:]].js",
+  "path": "_.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "[[:word:]].js",
+  "path": "-.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ },
+ {
+  "pattern": "**/*.json",
+  "path": "package.json",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/*.json",
+  "path": "a/b/package.json",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "node_modules/**",
+  "path": "node_modules/pkg/index.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "**/node_modules",
+  "path": "/app/node_modules",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.tar.gz",
+  "path": "a.tar.gz",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "*.gz",
+  "path": "a.tar.gz",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "app.*.js",
+  "path": "app.test.js",
+  "anywhere": false,
+  "expected": true,
+  "micromatch": true
+ },
+ {
+  "pattern": "app.*.js",
+  "path": "app.js",
+  "anywhere": false,
+  "expected": false,
+  "micromatch": false
+ }
+]
