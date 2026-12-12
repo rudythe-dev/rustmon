@@ -273,10 +273,7 @@ impl Settings {
                 None => {
                     let package = package_result.as_ref().map_err(Clone::clone)?.as_ref();
                     package
-                        .and_then(|p| {
-                            p.get("rustmonConfig")
-                                .or_else(|| p.get("nodemonConfig"))
-                        })
+                        .and_then(|p| p.get("rustmonConfig").or_else(|| p.get("nodemonConfig")))
                         .map(|value| {
                             loaded.push(package_path.clone());
                             value

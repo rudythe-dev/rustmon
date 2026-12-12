@@ -46,10 +46,7 @@ fn main() -> ExitCode {
 
 fn run() -> Result<i32, String> {
     let mut args = env::args_os().skip(1).peekable();
-    if args
-        .peek()
-        .is_some_and(|arg| arg == "--rustmon-ipc")
-    {
+    if args.peek().is_some_and(|arg| arg == "--rustmon-ipc") {
         let (connection, request) = ipc::Connection::bridge()?;
         let port = connection.port.clone();
         let result = parse_request(&request).and_then(|cli| {
