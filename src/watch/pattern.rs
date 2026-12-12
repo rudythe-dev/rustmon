@@ -268,8 +268,10 @@ fn matches_prefixes(tokens: &[Token], value: &[char], cache: &mut PrefixCache) -
 }
 
 fn platform_path(value: &str) -> String {
+    // Only the separator is normalized. Matching stays case-sensitive on
+    // every platform, like nodemon's micromatch rules.
     if cfg!(windows) {
-        value.replace('\\', "/").to_lowercase()
+        value.replace('\\', "/")
     } else {
         value.to_owned()
     }
