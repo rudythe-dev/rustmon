@@ -130,7 +130,9 @@ handles. Handle transfer is not available on Windows or in advanced mode.
 ## Update notices
 
 The npm command checks GitHub for a newer rustmon release at most once a
-day and prints a one-line notice when one exists. Point `RUSTMON_UPDATE_URL`
+day and prints a one-line notice when one exists. By default it reads
+`https://raw.githubusercontent.com/rudythe-dev/rustmon/main/update.json`.
+Point `RUSTMON_UPDATE_URL`
 at another HTTPS endpoint to override where it looks; the endpoint must
 return JSON with a `version` field (an npm-style `dist-tags.latest` or a
 GitHub release `tag_name` also work):
