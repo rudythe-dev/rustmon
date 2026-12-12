@@ -1,5 +1,9 @@
 # Rustmon
 
+[![crates.io](https://img.shields.io/crates/v/rustmon.svg)](https://crates.io/crates/rustmon)
+[![npm](https://img.shields.io/npm/v/rustmon.svg)](https://www.npmjs.com/package/rustmon)
+[![CI](https://github.com/rudythe-dev/rustmon/actions/workflows/verify.yml/badge.svg)](https://github.com/rudythe-dev/rustmon/actions/workflows/verify.yml)
+
 Rustmon is a Rust rewrite of the [nodemon](https://github.com/remy/nodemon)
 development watcher, compatible with its CLI and Node module API. The Rust
 executable handles file watching, application processes, signals,
@@ -125,10 +129,11 @@ handles. Handle transfer is not available on Windows or in advanced mode.
 
 ## Update notices
 
-There is no default update endpoint and rustmon never phones home on its own.
-To enable update notices in the npm command, point `RUSTMON_UPDATE_URL` at an
-HTTPS endpoint that returns JSON with a `version` field (or an npm-style
-`dist-tags.latest`):
+The npm command checks GitHub for a newer rustmon release at most once a
+day and prints a one-line notice when one exists. Point `RUSTMON_UPDATE_URL`
+at another HTTPS endpoint to override where it looks; the endpoint must
+return JSON with a `version` field (an npm-style `dist-tags.latest` or a
+GitHub release `tag_name` also work):
 
 ```sh
 RUSTMON_UPDATE_URL=https://example.com/rustmon/latest.json npx rustmon server.js

@@ -7,6 +7,8 @@ const { homedir } = require('node:os');
 const { version } = require('../package.json');
 
 const day = 24 * 60 * 60 * 1000;
+const defaultEndpoint =
+  'https://raw.githubusercontent.com/rudythe-dev/rustmon/main/update.json';
 
 function latest(endpoint) {
   return new Promise((resolve, reject) => {
@@ -27,7 +29,8 @@ function latest(endpoint) {
       response.once('end', () => {
         try {
           const release = JSON.parse(text);
-          resolve(release.version || release['dist-tags']?.latest);
+          resolve(release.version || release['dist-tags']?.latest ||
+            release.tag_name?.replace(/^v/, ''));
         } catch (error) {
           reject(error);
         }
@@ -48,8 +51,8 @@ function newer(candidate) {
 }
 
 async function notify(argv, options = {}) {
-  const endpoint = process.env.RUSTMON_UPDATE_URL;
-  if (!endpoint || process.env.CI || !process.stderr.isTTY || options.noUpdateNotifier ||
+  const endpoint = process.env.RUSTMON_UPDATE_URL || defaultEndpoint;
+  if (process.env.CI || !process.stderr.isTTY || options.noUpdateNotifier ||
       options.quiet || argv.some((arg) => ['--no-update-notifier', '--quiet', '-q', '--help',
         '-h', '-?', '--version', '-v', '--dump'].includes(arg))) return;
   try {

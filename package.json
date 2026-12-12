@@ -1,6 +1,6 @@
 {
   "name": "rustmon",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Rust-powered application watcher and nodemon-compatible Node API",
   "license": "MIT",
   "repository": {

@@ -34,9 +34,7 @@ try {
     });
   } else {
     const child = spawn(findBinary(), argv, { stdio: 'inherit' });
-    if (process.env.RUSTMON_UPDATE_URL) {
-      require('../index.cjs').config.load(argv, ({ options }) => require('./update.cjs')(argv, options));
-    }
+    require('../index.cjs').config.load(argv, ({ options }) => require('./update.cjs')(argv, options));
     const forwardTerm = () => child.kill('SIGTERM');
     // The attached Rust process receives console Ctrl+C directly.
     const interrupt = () => {};
