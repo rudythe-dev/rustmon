@@ -114,7 +114,11 @@ impl ClassMember {
 
 impl Pattern {
     pub fn expand(input: &str) -> Result<Vec<Self>, String> {
-        let input = platform_path(input);
+        let input = if cfg!(windows) {
+            normalize_windows_pattern(input)
+        } else {
+            input.to_owned()
+        };
         let mut pending = vec![input.trim_end_matches('/').to_owned()];
         let mut expanded = Vec::new();
         while let Some(pattern) = pending.pop() {
@@ -265,6 +269,25 @@ fn matches_prefixes(tokens: &[Token], value: &[char], cache: &mut PrefixCache) -
         previous = next;
     }
     previous
+}
+
+fn normalize_windows_pattern(value: &str) -> String {
+    // A backslash before a glob character is an escape and stays; any other
+    // backslash is a path separator. Replacing escapes too would turn a
+    // pattern like `file\*.js` into `file/*.js`.
+    let mut result = String::with_capacity(value.len());
+    let mut chars = value.chars().peekable();
+    while let Some(character) = chars.next() {
+        if character == '\\' {
+            match chars.peek() {
+                Some(next) if "*?[]{}\\".contains(*next) => result.push(character),
+                _ => result.push('/'),
+            }
+        } else {
+            result.push(character);
+        }
+    }
+    result
 }
 
 fn platform_path(value: &str) -> String {
@@ -587,5 +610,19 @@ mod tests {
         assert!(matches("/app/src/one/two/module2.json"));
         assert!(!matches("/other/app/src/module1.js"));
         assert!(!matches("/app/src/modulea.js"));
+    }
+
+    #[test]
+    fn windows_pattern_normalization_keeps_escapes() {
+        assert_eq!(normalize_windows_pattern(r"file\*.js"), r"file\*.js");
+        assert_eq!(normalize_windows_pattern(r"\[abc].js"), r"\[abc].js");
+        assert_eq!(
+            normalize_windows_pattern(r"src\app\file.js"),
+            "src/app/file.js"
+        );
+        assert_eq!(
+            normalize_windows_pattern(r"C:\app\file.js"),
+            "C:/app/file.js"
+        );
     }
 }
